@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Varshini Undavalli - Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&amp;family=Cinzel:wght@400;500;600;700;800;900&amp;family=Rajdhani:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+html, body { height: 100%; margin: 0; padding: 0; }
+* { box-sizing: border-box; }
+
+:root {
+  --bg-dark: #0a0011;
+  --surface: #140020;
+  --text-light: #e8d5f5;
+  --primary-action: #9b30ff;
+  --secondary-action: #00e5ff;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+  transition: background 0.5s, color 0.5s;
+}
+
+body.light-mode {
+  --bg-dark: #f8f5ff;
+  --surface: #ede5ff;
+  --text-light: #2a1a4a;
+  --primary-action: #7a1fb5;
+  --secondary-action: #0099cc;
+}
+
+.scan-lines {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(138, 43, 226, 0.03) 2px, rgba(138, 43, 226, 0.03) 4px);
+  animation: scanMove 8s linear infinite;
+}
+
+@keyframes scanMove {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(4px); }
+}
+
+#matrixCanvas {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-gradient-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(135deg, rgba(155,48,255,0.6) 0%, rgba(10,0,17,0.85) 40%, rgba(0,229,255,0.3) 100%);
+  z-index: 1;
+}
+
+body.light-mode .hero-gradient-overlay {
+  background: linear-gradient(135deg, rgba(122,31,181,0.5) 0%, rgba(248,245,255,0.7) 40%, rgba(0,153,204,0.2) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+}
+
+.glitch-text {
+  position: relative;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-light);
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+}
+
+.glitch-text::before {
+  color: var(--primary-action);
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  transform: translate(-3px, -2px);
+}
+
+.glitch-text::after {
+  color: var(--secondary-action);
+  clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+  transform: translate(3px, 2px);
+}
+
+.glitch-text:hover::before,
+.glitch-text:hover::after {
+  opacity: 1;
+  animation: glitchAnim 0.3s infinite alternate;
+}
+
+@keyframes glitchAnim {
+  0% { transform: translate(-3px, -2px); }
+  50% { transform: translate(3px, 2px); }
+  100% { transform: translate(-2px, -3px); }
+}
+
+.radar-pulse {
+  position: absolute;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  border: 1px solid rgba(155,48,255,0.3);
+  animation: radarPulse 3s ease-out infinite;
+  pointer-events: none;
+}
+
+.radar-pulse:nth-child(2) { animation-delay: 1s; }
+.radar-pulse:nth-child(3) { animation-delay: 2s; }
+
+@keyframes radarPulse {
+  0% { transform: scale(0.3); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.pentagram-spin {
+  animation: pentaSpin 20s linear infinite;
+  opacity: 0.05;
+}
+
+@keyframes pentaSpin { 
+  0% { transform: rotate(0deg); } 
+  100% { transform: rotate(360deg); } 
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 4px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rank-s { background: linear-gradient(135deg, #9b30ff, #ff006a); color: #fff; }
+.rank-a { background: linear-gradient(135deg, #00e5ff, #0066ff); color: #fff; }
+.rank-b { background: linear-gradient(135deg, #00ff88, #00aa55); color: #fff; }
+
+.blood-divider {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary-action), var(--secondary-action), transparent);
+  margin: 0 auto;
+  max-width: 300px;
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--primary-action), var(--secondary-action));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal-section.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profile-card {
+  background: linear-gradient(135deg, rgba(20,0,32,0.9), rgba(30,0,50,0.9));
+  border: 1px solid rgba(155,48,255,0.3);
+  padding: 2.5rem;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.profile-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--secondary-action);
+  box-shadow: 0 20px 60px rgba(155,48,255,0.3);
+}
+
+.corner-bracket {
+  position: absolute;
+  width: 24px; height: 24px;
+  border-color: var(--primary-action);
+}
+
+.corner-tl { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+.corner-tr { top: -1px; right: -1px; border-top: 2px solid; border-right: 2px solid; }
+.corner-bl { bottom: -1px; left: -1px; border-bottom: 2px solid; border-left: 2px solid; }
+.corner-br { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+
+.power-bar-bg {
+  background: rgba(20,0,32,0.8);
+  border: 1px solid rgba(155,48,255,0.2);
+  height: 28px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.power-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1.5s ease;
+}
+
+.skill-card {
+  background: linear-gradient(135deg, rgba(20,0,32,0.95), rgba(30,0,50,0.95));
+  border: 1px solid rgba(155,48,255,0.2);
+  padding: 1.5rem;
+  transition: all 0.4s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary-action);
+}
+
+.project-card {
+  background: linear-gradient(180deg, rgba(20,0,32,0.95), rgba(10,0,17,0.98));
+  border: 1px solid rgba(155,48,255,0.15);
+  overflow: hidden;
+  transition: all 0.5s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--secondary-action);
+  box-shadow: 0 25px 60px rgba(155,48,255,0.25);
+}
+
+.project-thumb {
+  height: 200px;
+  overflow: hidden;
+}
+
+.project-thumb-inner {
+  width: 100%; height: 100%;
+  transition: transform 0.5s;
+}
+
+.project-card:hover .project-thumb-inner { transform: scale(1.1); }
+
+.float-element {
+  animation: floatDepth 6s ease-in-out infinite;
+}
+
+.float-element:nth-child(even) { animation-delay: -3s; }
+
+@keyframes floatDepth {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.form-input {
+  background: rgba(20,0,32,0.8);
+  border: 1px solid rgba(155,48,255,0.3);
+  color: var(--text-light);
+  padding: 0.75rem 1rem;
+  font-family: 'Rajdhani', sans-serif;
+  width: 100%;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--secondary-action);
+  box-shadow: 0 0 15px rgba(0,229,255,0.15);
+}
+
+.submit-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.8rem 2.5rem;
+  background: linear-gradient(135deg, var(--primary-action), #6a00b8);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(155,48,255,0.4);
+}
+
+.toast-msg {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  padding: 0.8rem 2rem;
+  background: linear-gradient(135deg, var(--primary-action), #6a00b8);
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  z-index: 10000;
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.toast-msg.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: linear-gradient(135deg, rgba(20,0,35,0.98), rgba(10,0,17,0.95));
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(155,48,255,0.3);
+  box-shadow: 0 8px 32px rgba(155,48,255,0.2);
+}
+
+.nav-link {
+  color: rgba(232,213,245,0.6);
+  text-decoration: none;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+  position: relative;
+  padding-bottom: 0.4rem;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-action), var(--secondary-action));
+  transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 10px rgba(155, 48, 255, 0.6), 0 0 20px rgba(0, 229, 255, 0.4);
+}
+
+.nav-link:hover {
+  color: var(--secondary-action);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="scan-lines"></div>
+  <canvas id="matrixCanvas"></canvas>
+  <nav>
+   <div style="max-width:1400px; margin:0 auto; padding:1.5rem 2.5rem; display:flex; justify-content:space-between; align-items:center; gap:2rem;">
+    <div style="display:flex; align-items:center; gap:1rem; flex-shrink:0;">
+     <div style="position:relative; width:40px; height:40px;">
+      <div style="font-size:2rem; line-height:1; animation:pentaSpin 8s linear infinite;">
+       ☽
+      </div>
+      <div style="position:absolute; inset:0; border:2px solid #9b30ff; border-radius:50%; opacity:0.3;"></div>
+     </div>
+     <div style="font-family:'Cinzel',serif; font-weight:900; font-size:1.3rem; letter-spacing:0.3em; background:linear-gradient(135deg,#9b30ff,#00e5ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent;"><span style="font-size:0.9rem;">ETERNAL</span> <span style="font-size:1.1rem;">CODEX</span>
+     </div>
+    </div>
+    <div style="display:flex; gap:3rem; flex:1; justify-content:center;">
+     <a href="#home" class="nav-link">COMPULSION</a> <a href="#about" class="nav-link">BLOODLINE</a> <a href="#skills" class="nav-link">ABILITIES</a> <a href="#projects" class="nav-link">GRIMOIRE</a> <a href="#contact" class="nav-link">SUMMON</a>
+    </div><button id="themeToggle" style="width:50px; height:50px; border-radius:50%; border:2px solid var(--primary-action); background:transparent; cursor:pointer; font-size:1.5rem; color:var(--primary-action); transition:all 0.3s; flex-shrink:0; display:flex; align-items:center; justify-content:center; hover:box-shadow: 0 0 15px rgba(155,48,255,0.4);">🌙</button>
+   </div>
+  </nav>
+  <div id="appWrapper" style="width:100%; overflow-y:auto; margin-top:60px;">
+   <section id="home" class="hero-section">
+    <div class="hero-gradient-overlay"></div>
+    <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:1;">
+     <div class="radar-pulse"></div>
+     <div class="radar-pulse"></div>
+     <div class="radar-pulse"></div>
+    </div>
+    <svg class="pentagram-spin" style="position:absolute; width:500px; height:500px; z-index:1;" viewbox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="#9b30ff" stroke-width="0.5" /> <polygon points="100,10 127,80 195,80 140,125 160,195 100,152 40,195 60,125 5,80 73,80" fill="none" stroke="#9b30ff" stroke-width="0.5" />
+    </svg>
+    <div class="hero-content">
+     <span class="rank-badge rank-s" style="margin-bottom:1.5rem;">☽ SUPERNATURAL RANK: S</span>
+     <h1 id="heroTitle" class="glitch-text" data-text="Varshini's">Varshini's</h1>
+     <p id="heroSubtitle" style="font-family:'Orbitron',sans-serif; font-size:clamp(0.8rem,2vw,1.1rem); letter-spacing:0.3em; text-transform:uppercase; color:rgba(0,255,42,0.6); margin-top:1.5rem;">PORTFOLIO</p>
+     <div class="blood-divider" style="margin-top:2rem;"></div>
+     <div style="margin-top:2rem; display:flex; gap:1rem; justify-content:center;">
+      <a href="#about" style="padding:0.7rem 2rem; border:1px solid var(--primary-action); color:var(--text-light); text-decoration:none; font-family:'Orbitron',sans-serif; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; transition:all 0.3s;" onmouseover="this.style.background='var(--primary-action)'; this.style.boxShadow='0 0 25px rgba(155,48,255,0.4)'" onmouseout="this.style.background='transparent'; this.style.boxShadow='none'">Discover More</a> <a href="#projects" style="padding:0.7rem 2rem; background:linear-gradient(135deg,#9b30ff,#6a00b8); color:#fff; text-decoration:none; font-family:'Orbitron',sans-serif; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; transition:all 0.3s;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 10px 30px rgba(155,48,255,0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">View Work</a>
+     </div>
+    </div>
+   </section>
+   <section id="about" class="reveal-section" style="padding:6rem 2rem; z-index:2; position:relative;">
+    <div style="max-width:1100px; margin:0 auto;">
+     <div style="text-align:center; margin-bottom:3rem;">
+      <h2 class="section-title" style="font-size:clamp(1.5rem,4vw,2.5rem);">Hunter Profile</h2>
+      <div class="blood-divider" style="margin-top:1rem;"></div>
+     </div>
+     <div class="profile-card float-element" style="max-width:800px; margin:0 auto;">
+      <div class="corner-bracket corner-tl"></div>
+      <div class="corner-bracket corner-tr"></div>
+      <div class="corner-bracket corner-bl"></div>
+      <div class="corner-bracket corner-br"></div>
+      <div style="display:flex; gap:2rem; flex-wrap:wrap; align-items:center;">
+       <div style="position:relative; width:120px; height:120px; flex-shrink:0;">
+        <div id="profileImage" style="width:120px; height:120px; border-radius:50%; background:linear-gradient(135deg,#9b30ff,#00e5ff); padding:3px; cursor:pointer;">
+         <div style="width:100%; height:100%; border-radius:50%; background:var(--surface); display:flex; align-items:center; justify-content:center; overflow:hidden;">
+          <svg id="defaultSvg" width="60" height="60" viewbox="0 0 100 100"><circle cx="50" cy="35" r="18" fill="none" stroke="#9b30ff" stroke-width="2" /> <path d="M20 85 Q20 60 50 55 Q80 60 80 85" fill="none" stroke="#9b30ff" stroke-width="2" /> <path d="M35 25 L42 10 L44 25" fill="#9b30ff" opacity="0.6" /> <path d="M65 25 L58 10 L56 25" fill="#9b30ff" opacity="0.6" />
+          </svg><img id="uploadedImage" style="width:100%; height:100%; object-fit:cover; border-radius:50%; display:none;">
+         </div>
+        </div><input type="file" id="imageInput" accept="image/*" style="display:none;">
+        <div style="position:absolute; bottom:0; right:0; width:32px; height:32px; background:var(--primary-action); border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; border:2px solid var(--surface); font-size:1rem;" onclick="document.getElementById('imageInput').click();">
+         📷
+        </div>
+       </div>
+       <div style="flex:1; min-width:200px;">
+        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.5rem;">
+         <h3 id="profileName" style="font-family:'Cinzel',serif; font-size:1.5rem; font-weight:800; color:var(--text-light); margin:0;">Varshini Undavalli</h3><span class="rank-badge rank-s">S-RANK</span>
+        </div>
+        <p id="profileRole" style="font-family:'Orbitron',sans-serif; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--secondary-action); margin:0 0 1rem 0;">Full-Stack Developer &amp; Digital Vampire</p>
+        <p id="aboutText" style="color:rgba(232,213,245,0.7); line-height:1.8; font-size:1rem; margin:0;">🔹 I'm a passionate web developer currently building projects using technologies like React and JavaScript. Through these projects, I'm strengthening my problem-solving and development skills. My long-term goal is to become an AI engineer, and I'm gradually exploring concepts in artificial intelligence while continuing to grow as a developer.</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:1rem; margin-top:1.5rem;">
+         <div style="text-align:center; padding:0.8rem; background:rgba(155,48,255,0.08); border:1px solid rgba(155,48,255,0.15);">
+          <div style="font-family:'Orbitron',sans-serif; font-size:1.5rem; font-weight:900; background:linear-gradient(135deg,#9b30ff,#00e5ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+           3
+          </div>
+          <div style="font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(232,213,245,0.5);">
+           Projects
+          </div>
+         </div>
+         <div style="text-align:center; padding:0.8rem; background:rgba(155,48,255,0.08); border:1px solid rgba(155,48,255,0.15);">
+          <div style="font-family:'Orbitron',sans-serif; font-size:1.5rem; font-weight:900; background:linear-gradient(135deg,#9b30ff,#00e5ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+           ∞
+          </div>
+          <div style="font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(232,213,245,0.5);">
+           Passion
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="skills" class="reveal-section" style="padding:6rem 2rem; z-index:2; position:relative;">
+    <div style="max-width:1100px; margin:0 auto;">
+     <div style="text-align:center; margin-bottom:3rem;">
+      <h2 class="section-title" style="font-size:clamp(1.5rem,4vw,2.5rem);">Power Abilities</h2>
+      <div class="blood-divider" style="margin-top:1rem;"></div>
+     </div>
+     <div style="max-width:700px; margin:0 auto 3rem;">
+      <div style="margin-bottom:1.2rem;">
+       <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;"><span style="font-family:'Orbitron',sans-serif; font-size:0.7rem;">HTML / CSS</span> <span style="color:var(--secondary-action);">95%</span>
+       </div>
+       <div class="power-bar-bg">
+        <div class="power-bar-fill" data-width="95" style="background:linear-gradient(90deg,#9b30ff,#00e5ff);"></div>
+       </div>
+      </div>
+      <div style="margin-bottom:1.2rem;">
+       <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;"><span style="font-family:'Orbitron',sans-serif; font-size:0.7rem;">JavaScript</span> <span style="color:var(--secondary-action);">90%</span>
+       </div>
+       <div class="power-bar-bg">
+        <div class="power-bar-fill" data-width="90" style="background:linear-gradient(90deg,#9b30ff,#ff006a);"></div>
+       </div>
+      </div>
+      <div style="margin-bottom:1.2rem;">
+       <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;"><span style="font-family:'Orbitron',sans-serif; font-size:0.7rem;">React / Next.js</span> <span style="color:var(--secondary-action);">88%</span>
+       </div>
+       <div class="power-bar-bg">
+        <div class="power-bar-fill" data-width="88" style="background:linear-gradient(90deg,#00e5ff,#0066ff);"></div>
+       </div>
+      </div>
+      <div style="margin-bottom:1.2rem;">
+       <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;"><span style="font-family:'Orbitron',sans-serif; font-size:0.7rem;">Node.js / Python</span> <span style="color:var(--secondary-action);">85%</span>
+       </div>
+       <div class="power-bar-bg">
+        <div class="power-bar-fill" data-width="85" style="background:linear-gradient(90deg,#00ff88,#00aa55);"></div>
+       </div>
+      </div>
+      <div style="margin-bottom:1.2rem;">
+       <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;"><span style="font-family:'Orbitron',sans-serif; font-size:0.7rem;">UI/UX Design</span> <span style="color:var(--secondary-action);">92%</span>
+       </div>
+       <div class="power-bar-bg">
+        <div class="power-bar-fill" data-width="92" style="background:linear-gradient(90deg,#ffaa00,#ff006a);"></div>
+       </div>
+      </div>
+     </div>
+     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem;">
+      <div class="skill-card float-element">
+       <div style="font-size:2rem; margin-bottom:0.8rem;">
+        🎨
+       </div>
+       <h3 style="font-family:'Cinzel',serif; font-size:1.1rem; font-weight:700; margin-bottom:0.5rem;">Hypnotic Design</h3>
+       <p style="font-size:0.9rem; color:rgba(232,213,245,0.6); line-height:1.6;">Crafting interfaces so compelling, users can't look away.</p><span class="rank-badge rank-a">A-RANK</span>
+      </div>
+      <div class="skill-card float-element">
+       <div style="font-size:2rem; margin-bottom:0.8rem;">
+        ⚡
+       </div>
+       <h3 style="font-family:'Cinzel',serif; font-size:1.1rem; font-weight:700; margin-bottom:0.5rem;">Supernatural Speed</h3>
+       <p style="font-size:0.9rem; color:rgba(232,213,245,0.6); line-height:1.6;">Lightning-fast development with optimized performance.</p><span class="rank-badge rank-s">S-RANK</span>
+      </div>
+      <div class="skill-card float-element">
+       <div style="font-size:2rem; margin-bottom:0.8rem;">
+        🌙
+       </div>
+       <h3 style="font-family:'Cinzel',serif; font-size:1.1rem; font-weight:700; margin-bottom:0.5rem;">Night Vision</h3>
+       <p style="font-size:0.9rem; color:rgba(232,213,245,0.6); line-height:1.6;">Debugging with supernatural precision and dark-mode mastery.</p><span class="rank-badge rank-b">B-RANK</span>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="projects" class="reveal-section" style="padding:6rem 2rem; z-index:2; position:relative;">
+    <div style="max-width:1100px; margin:0 auto;">
+     <div style="text-align:center; margin-bottom:3rem;">
+      <h2 class="section-title" style="font-size:clamp(1.5rem,4vw,2.5rem);">The Grimoire</h2>
+      <p style="font-family:'Orbitron',sans-serif; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(232,213,245,0.5);">Legendary Creations</p>
+      <div class="blood-divider" style="margin-top:1rem;"></div>
+     </div>
+     <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem;">
+      <div class="project-card">
+       <div class="project-thumb">
+        <div class="project-thumb-inner" style="background:linear-gradient(135deg,#1a0030,#0a0011,#002233); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
+         <svg width="100" height="100" viewbox="0 0 100 100" style="opacity:0.8; z-index:2;"><g>
+           <path d="M30 20 L70 20 L75 40 L70 60 L30 60 L25 40 Z" fill="none" stroke="#9b30ff" stroke-width="2" />
+           <circle cx="50" cy="40" r="3" fill="#ff006a" />
+           <line x1="35" y1="35" x2="65" y2="35" stroke="#00e5ff" stroke-width="1" opacity="0.6" />
+           <line x1="35" y1="45" x2="65" y2="45" stroke="#00e5ff" stroke-width="1" opacity="0.6" />
+          </g><g>
+           <path d="M50 70 L50 85 M45 80 L55 80" stroke="#00ff88" stroke-width="1.5" />
+          </g>
+         </svg>
+        </div>
+        <div style="position:absolute; top:0.8rem; right:0.8rem; z-index:10;"><span class="rank-badge rank-s">S-RANK</span>
+        </div>
+       </div>
+       <div style="padding:1.5rem;">
+        <h3 style="font-family:'Cinzel',serif; font-size:1.1rem; font-weight:700; margin-bottom:0.5rem;">Fake News Detection App</h3>
+        <p style="font-size:0.85rem; color:rgba(232,213,245,0.6); line-height:1.6; margin-bottom:1rem;">Machine learning system that identifies and filters misinformation with supernatural accuracy.</p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;"><span style="font-family:'Orbitron',sans-serif; font-size:0.55rem; padding:0.25rem 0.6rem; border:1px solid rgba(155,48,255,0.3); color:rgba(232,213,245,0.6);">PYTHON</span> <span style="font-family:'Orbitron',sans-serif; font-size:0.55rem; padding:0.25rem 0.6rem; border:1px solid rgba(0,229,255,0.3); color:rgba(232,213,245,0.6);">PANDAS</span> <span style="font-family:'Orbitron',sans-serif; font-size:0.55rem; padding:0.25rem 0.6rem; border:1px solid rgba(255,0,106,0.3); color:rgba(232,213,245,0.6);">SCIKIT-LEARN</span>
+        </div>
+       </div>
+      </div>
+      <div class="project-card">
+       <div class="project-thumb">
+        <div class="project-thumb-inner" style="background:linear-gradient(135deg,#200030,#0a0011,#001133); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
+         <svg width="100" height="100" viewbox="0 0 100 100" style="opacity:0.8; z-index:2;"><g>
+           <rect x="20" y="25" width="60" height="50" rx="3" fill="none" stroke="#00e5ff" stroke-width="2" />
+           <line x1="20" y1="35" x2="80" y2="35" stroke="#9b30ff" stroke-width="1.5" />
+           <circle cx="32" cy="30" r="2" fill="#ff006a" />
+           <circle cx="41" cy="30" r="2" fill="#ffaa00" />
+           <circle cx="50" cy="30" r="2" fill="#00ff88" />
+          </g><g>
+           <path d="M35 50 L45 42 L55 48 L65 40" stroke="#ff006a" stroke-width="2" fill="none" stroke-linecap="round" />
+          </g><g>
+           <line x1="28" y1="68" x2="72" y2="68" stroke="#00e5ff" stroke-width="1" opacity="0.5" />
+          </g>
+         </svg>
+        </div>
+        <div style="position:absolute; top:0.8rem; right:0.8rem; z-index:10;"><span class="rank-badge rank-a">A-RANK</span>
+        </div>
+       </div>
+       <div style="padding:1.5rem;">
+        <h3 style="font-family:'Cinzel',serif; font-size:1.1rem; font-weight:700; margin-bottom:0.5rem;">Movie Recommendation Engine</h3>
+        <p style="font-size:0.85rem; color:rgba(232,213,245,0.6); line-height:1.6; margin-bottom:1rem;">Intelligent algorithm that predicts your cinematic preferences using collaborative filtering.</p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;"><span style="font-family:'Orbitron',sans-serif; font-size:0.55rem; padding:0.25rem 0.6rem; border:1px solid rgba(155,48,255,0.3); color:rgba(232,213,245,0.6);">PYTHON</span> <span style="font-family:'Orbitron',sans-serif; font-size:0.55rem; padding:0.25rem 0.6rem; border:1px solid rgba(0,229,255,0.3); color:rgba(232,213,245,0.6);">PANDAS</span> <span style="font-family:'Orbitron',sans-serif; font-size:0.55rem; padding:0.25rem 0.6rem; border:1px solid rgba(0,255,136,0.3); color:rgba(232,213,245,0.6);">NUMPY</span>
+        </div>
+       </div>
+      </div>
+      <div class="project-card">
+       <div class="project-thumb">
+        <div class="project-thumb-inner" style="background:linear-gradient(135deg,#0a0020,#150030,#001a22); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
+         <svg width="100" height="100" viewbox="0 0 100 100" style="opacity:0.8; z-index:2;"><g>
+           <circle cx="50" cy="35" r="18" fill="none" stroke="#ff006a" stroke-width="2" />
+           <path d="M50 20 L50 15 M35 35 L30 35 M65 35 L70 35 M50 50 L50 55" stroke="#ff006a" stroke-width="1.5" stroke-linecap="round" />
+          </g><g>
+           <path d="M35 65 L50 70 L65 65" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+           <path d="M35 65 Q35 72 50 80 Q65 72 65 65" fill="none" stroke="#9b30ff" stroke-width="1.5" opacity="0.7" />
+          </g><g>
+           <line x1="20" y1="55" x2="80" y2="55" stroke="#00ff88" stroke-width="1" opacity="0.4" />
+          </g>
+         </svg>
+        </div>
+        <div style="position:absolute; top:0.8rem; right:0.8rem; z-index:10;"><span class="rank-badge rank-a">A-RANK</span>
+        </div>
+       </div>
+       <div style="padding:1.5rem;">
+        <h3 style="font-family:'Cinzel',serif; font-size:1.1rem; font-weight:700; margin-bottom:0.5rem;">Weather Forecast Dashboard</h3>
+        <p style="font-size:0.85rem; color:rgba(232,213,245,0.6); line-height:1.6; margin-bottom:1rem;">Real-time atmospheric analysis with predictive modeling and climate insights.</p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;"><span style="font-family:'Orbitron',sans-serif; font-size:0.55rem; padding:0.25rem 0.6rem; border:1px solid rgba(155,48,255,0.3); color:rgba(232,213,245,0.6);">REACT</span> <span style="font-family:'Orbitron',sans-serif; font-size:0.55rem; padding:0.25rem 0.6rem; border:1px solid rgba(0,229,255,0.3); color:rgba(232,213,245,0.6);">API</span> <span style="font-family:'Orbitron',sans-serif; font-size:0.55rem; padding:0.25rem 0.6rem; border:1px solid rgba(0,255,136,0.3); color:rgba(232,213,245,0.6);">CHART.JS</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="contact" class="reveal-section" style="padding:6rem 2rem 4rem; z-index:2; position:relative;">
+    <div style="max-width:600px; margin:0 auto;">
+     <div style="text-align:center; margin-bottom:3rem;">
+      <h2 class="section-title" style="font-size:clamp(1.5rem,4vw,2.5rem);">Summon Me</h2>
+      <p style="font-family:'Orbitron',sans-serif; font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(232,213,245,0.5); margin-top:0.5rem;">Send a message through the veil</p>
+      <div class="blood-divider" style="margin-top:1rem;"></div>
+     </div>
+     <form id="contactForm" onsubmit="handleFormSubmit(event)" style="display:flex; flex-direction:column; gap:1rem;">
+      <div><label style="font-family:'Orbitron',sans-serif; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(232,213,245,0.5); display:block; margin-bottom:0.4rem;">Your Name</label> <input type="text" class="form-input" placeholder="Enter your name..." required>
+      </div>
+      <div><label style="font-family:'Orbitron',sans-serif; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(232,213,245,0.5); display:block; margin-bottom:0.4rem;">Your Email</label> <input type="email" class="form-input" placeholder="your@email.com" required>
+      </div>
+      <div><label style="font-family:'Orbitron',sans-serif; font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(232,213,245,0.5); display:block; margin-bottom:0.4rem;">Your Message</label> <textarea class="form-input" rows="5" placeholder="Speak your truth..." required></textarea>
+      </div><button type="submit" class="submit-btn" style="align-self:center;">⚡ Transmit Message</button>
+     </form>
+    </div>
+   </section>
+   <footer style="padding:2rem; text-align:center; border-top:1px solid rgba(155,48,255,0.1); z-index:2; position:relative;">
+    <div style="display:flex; justify-content:center; gap:1.5rem; margin-bottom:1rem;"><a href="#" target="_blank" rel="noopener noreferrer" style="color:rgba(232,213,245,0.4); transition:0.3s;" onmouseover="this.style.color='#9b30ff'" onmouseout="this.style.color='rgba(232,213,245,0.4)'"><i data-lucide="github" style="width:20px;"></i></a> <a href="#" target="_blank" rel="noopener noreferrer" style="color:rgba(232,213,245,0.4); transition:0.3s;" onmouseover="this.style.color='#00e5ff'" onmouseout="this.style.color='rgba(232,213,245,0.4)'"><i data-lucide="twitter" style="width:20px;"></i></a> <a href="https://www.linkedin.com/in/varshini-undavalli/" target="_blank" rel="noopener noreferrer" style="color:rgba(232,213,245,0.4); transition:0.3s;" onmouseover="this.style.color='#9b30ff'" onmouseout="this.style.color='rgba(232,213,245,0.4)'"><i data-lucide="linkedin" style="width:20px;"></i></a> <a href="mailto:varshiniundavalli@email.com" style="color:rgba(232,213,245,0.4); transition:0.3s;" onmouseover="this.style.color='#00e5ff'" onmouseout="this.style.color='rgba(232,213,245,0.4)'"><i data-lucide="mail" style="width:20px;"></i></a>
+    </div>
+    <p style="font-family:'Orbitron',sans-serif; font-size:0.6rem; letter-spacing:0.2em; color:rgba(232,213,245,0.3); text-transform:uppercase;">☽ Forged in Eternal Darkness · 2024 ☽</p>
+   </footer>
+  </div>
+  <div id="toast" class="toast-msg"></div>
+  <script>
+lucide.createIcons();
+
+const themeToggle = document.getElementById('themeToggle');
+const body = document.body;
+
+const savedTheme = localStorage.getItem('theme') || 'dark';
+if (savedTheme === 'light') {
+  body.classList.add('light-mode');
+  themeToggle.textContent = '☀️';
+}
+
+themeToggle.addEventListener('click', () => {
+  body.classList.toggle('light-mode');
+  const isLight = body.classList.contains('light-mode');
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  themeToggle.textContent = isLight ? '☀️' : '🌙';
+});
+
+const canvas = document.getElementById('matrixCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const chars = '🧛☽✦⚡♱†∞αβγδεζηθλμνξπσφψωΩ血闇夜魂霊'.split('');
+let columns = Math.floor(canvas.width / 14);
+let drops = Array(columns).fill(1);
+
+function drawMatrix() {
+  ctx.fillStyle = 'rgba(10, 0, 17, 0.08)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.font = '14px monospace';
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = chars[Math.floor(Math.random() * chars.length)];
+    const brightness = Math.random();
+    ctx.fillStyle = brightness > 0.5 ? `rgba(155, 48, 255, ${0.3 + brightness * 0.5})` : `rgba(0, 229, 255, ${0.2 + brightness * 0.4})`;
+    ctx.fillText(text, i * 14, drops[i] * 14);
+
+    if (drops[i] * 14 > canvas.height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+    drops[i]++;
+  }
+  requestAnimationFrame(drawMatrix);
+}
+
+drawMatrix();
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  columns = Math.floor(canvas.width / 14);
+  drops = Array(columns).fill(1);
+});
+
+function revealSections() {
+  document.querySelectorAll('.reveal-section').forEach((section, index) => {
+    const rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.85 && !section.classList.contains('revealed')) {
+      setTimeout(() => section.classList.add('revealed'), index * 150);
+    }
+  });
+}
+
+window.addEventListener('scroll', revealSections);
+setTimeout(revealSections, 300);
+
+function animateBars() {
+  document.querySelectorAll('.power-bar-fill').forEach(bar => {
+    bar.style.width = bar.getAttribute('data-width') + '%';
+  });
+}
+
+function handleFormSubmit(event) {
+  event.preventDefault();
+  const toast = document.getElementById('toast');
+  toast.textContent = '⚡ Message transmitted across the void...';
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+    event.target.reset();
+  }, 3000);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  lucide.createIcons();
+  animateBars();
+  
+  // Image upload handler
+  const imageInput = document.getElementById('imageInput');
+  const uploadedImage = document.getElementById('uploadedImage');
+  const defaultSvg = document.getElementById('defaultSvg');
+  
+  imageInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        uploadedImage.src = event.target.result;
+        uploadedImage.style.display = 'block';
+        defaultSvg.style.display = 'none';
+        localStorage.setItem('profileImage', event.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+  
+  // Load saved image on page load
+  const savedImage = localStorage.getItem('profileImage');
+  if (savedImage) {
+    uploadedImage.src = savedImage;
+    uploadedImage.style.display = 'block';
+    defaultSvg.style.display = 'none';
+  }
+});
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e3d26afc3a57c70',t:'MTc3NDc2OTIzNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
